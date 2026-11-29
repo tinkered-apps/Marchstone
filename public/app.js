@@ -26,7 +26,7 @@ const DEFAULTS = { buffer: 5, layer: 'satellite', keepAwake: true, muted: false,
  *
  * Two decimals, one step of 0.01 per release. A string, not a number, or 1.10
  * prints as 1.1 and the version on screen stops matching the one you shipped. */
-const APP_VERSION = '1.02';
+const APP_VERSION = '1.03';
 
 /* Hands a file to the browser's download. Lives here rather than in io.js,
  * which touches no page and is tested without one. */
@@ -1486,15 +1486,15 @@ function renderGaugeScale() {
   const r = gaugeRange();
   const round = (m) => Math.round(m * 10) / 10;
   el.gaugeScale.innerHTML =
-    '<span style="left:0">' + round(r) + ' m</span>' +
-    '<span style="left:25%">' + round(r / 2) + '</span>' +
-    '<span class="edge" style="left:50%">' + tr('gauge.edge') + '</span>' +
-    '<span style="left:75%">' + round(r / 2) + '</span>' +
-    '<span style="left:100%">' + round(r) + ' m</span>';
+    '<span>' + round(r) + ' m</span>' +
+    '<span>' + round(r / 2) + '</span>' +
+    '<span class="edge">' + tr('gauge.edge') + '</span>' +
+    '<span>' + round(r / 2) + '</span>' +
+    '<span>' + round(r) + ' m</span>';
   // A tick every eighth of the scale; the quarter marks are full height and
-  // sit exactly under the printed numbers.
+  // sit exactly under the printed numbers. app.css places them in this order.
   el.gaugeTicks.innerHTML = [12.5, 25, 37.5, 62.5, 75, 87.5]
-    .map((p) => '<i class="' + (p % 25 === 0 ? 'major' : '') + '" style="left:' + p + '%"></i>')
+    .map((p) => '<i class="' + (p % 25 === 0 ? 'major' : '') + '"></i>')
     .join('');
   el.gaugeBand.style.width = (state.settings.buffer / r) * 100 + '%';
 }

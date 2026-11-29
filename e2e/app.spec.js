@@ -84,6 +84,7 @@ test('the footer credits Kuba, and the page sends its security headers', async (
   const headers = response.headers();
   expect(headers['content-security-policy']).toContain("default-src 'self'");
   expect(headers['content-security-policy']).toContain("script-src 'self';");
+  expect(headers['content-security-policy']).not.toContain('unsafe-inline');
   expect(headers['permissions-policy']).toContain('geolocation=(self)');
   expect(headers['referrer-policy']).toBe('no-referrer');
   expect(headers['x-content-type-options']).toBe('nosniff');
