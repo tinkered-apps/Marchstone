@@ -20,9 +20,14 @@ modules and the service worker needs a real origin.
 
 `npm run deploy` publishes `public/` to <https://marchstone.tinkered.app> as the `marchstone`
 Worker (static assets only). Workers Builds (Worker settings, Builds) runs it on every push to
-`main`, with an empty build command; other branches run `npm test` only. Playwright is not part
-of the deploy gate, because the Workers Builds image cannot start Chromium; run
-`npm run test:e2e` before pushing any change to what the browser receives.
+`main`, with an empty build command; other branches run `npm test` only. The Workers Builds
+image cannot start Chromium, so run `npm run test:e2e` before pushing any change to what the
+browser receives. CI (`.github/workflows/ci.yml`) runs `npm test` and `npm run test:e2e` on every
+pull request, and the `main` ruleset requires its `test` check before a squash merge.
+
+The CSP's `style-src` has no `'unsafe-inline'`: no `style` attributes or `<style>` blocks in
+pages or generated markup. Use classes, or set `element.style` from code (Leaflet does).
+`test/pages.test.mjs` checks it.
 
 `allowScripts` in `package.json` pins the `esbuild` and `workerd` versions whose install scripts
 npm may run. Update it when a Wrangler upgrade changes those versions.

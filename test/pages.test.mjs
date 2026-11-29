@@ -36,5 +36,12 @@ ok('_headers sends noindex for /privacy and /privacy.html',
    /\/privacy\n\s+X-Robots-Tag: noindex\n\/privacy\.html\n\s+X-Robots-Tag: noindex/.test(read('_headers')));
 ok('the footer links to privacy.html', /<footer[\s\S]*href="privacy\.html"[\s\S]*<\/footer>/.test(read('index.html')));
 
+// style-src has no 'unsafe-inline': style attributes and <style> blocks would be
+// ignored. Position things from app.css, or set element.style from code.
+ok('the CSP allows no inline styles', /style-src 'self';/.test(read('_headers')));
+for (const file of [...PAGES, 'app.js', 'alerts.js', 'geo.js', 'i18n.js', 'io.js', 'marks.js', 'privacy.js', 'track.js']) {
+  ok(file + ' writes no inline styles', !/<style[\s>]|\sstyle=["'`$]|setAttribute\(\s*['"]style/.test(read(file)));
+}
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

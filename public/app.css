@@ -1142,6 +1142,12 @@ html[data-ready] .ledger-col { visibility: visible; animation: none; }
 .gauge-scale span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
 .gauge-scale span:first-child { transform: none; }
 .gauge-scale span:last-child { transform: translateX(-100%); }
+/* positions live here, not in style attributes: the CSP allows no inline styles */
+.gauge-scale span:nth-child(1) { left: 0; }
+.gauge-scale span:nth-child(2) { left: 25%; }
+.gauge-scale span:nth-child(3) { left: 50%; }
+.gauge-scale span:nth-child(4) { left: 75%; }
+.gauge-scale span:nth-child(5) { left: 100%; }
 .gauge-scale .edge {
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -1192,6 +1198,12 @@ html[data-ready] .ledger-col { visibility: visible; animation: none; }
   opacity: 0.55;
 }
 .gauge-ticks i.major { height: 100%; margin-top: 0; top: 0; opacity: 0.4; }
+.gauge-ticks i:nth-child(1) { left: 12.5%; }
+.gauge-ticks i:nth-child(2) { left: 25%; }
+.gauge-ticks i:nth-child(3) { left: 37.5%; }
+.gauge-ticks i:nth-child(4) { left: 62.5%; }
+.gauge-ticks i:nth-child(5) { left: 75%; }
+.gauge-ticks i:nth-child(6) { left: 87.5%; }
 
 /* the border band, hatched like a boundary strip on a survey sheet */
 .gauge-band {
